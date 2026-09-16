@@ -10,6 +10,7 @@ vbotka.freebsd_zfs 2.9 Release Notes
 
 Release Summary
 ---------------
+Bugs fixing.
 
 Major Changes
 -------------
@@ -20,9 +21,6 @@ Minor Changes
 Bugfixes
 --------
 * Fix debug output.
-
-Breaking Changes / Porting Guide
---------------------------------
 
 
 2.9.0
