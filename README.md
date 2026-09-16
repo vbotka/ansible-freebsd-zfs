@@ -6,7 +6,7 @@
 
 This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.zfs](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/zfs)
 
-[Ansible role.](https://galaxy.ansible.com/vbotka/freebsd_zfs/) FreeBSD. Configure ZFS.
+[Ansible role.](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_zfs/) FreeBSD. Configure ZFS.
 
 ## Requirements
 
