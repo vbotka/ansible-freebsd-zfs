@@ -19,6 +19,7 @@ Minor Changes
 
 Bugfixes
 --------
+* Fix debug output.
 
 Breaking Changes / Porting Guide
 --------------------------------
