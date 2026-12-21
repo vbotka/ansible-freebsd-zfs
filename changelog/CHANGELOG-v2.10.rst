@@ -18,6 +18,7 @@ Major Changes
 
 Minor Changes
 -------------
+* Module zpool fixed. Restrictions removed.
 * Update README.md
 
 Bugfixes

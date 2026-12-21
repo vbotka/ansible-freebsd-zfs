@@ -1,5 +1,4 @@
 ---
-
 - name: "Manage: Sanity all pools available."
   ansible.builtin.assert:
     that: fzfs_pools_missing | length == 0
@@ -7,7 +6,7 @@
     fail_msg: "[ERR] Missing pool(s): {{ fzfs_pools_missing }}"
     success_msg: "[OK]  All pools available."
 
-- name: "Manage: Manage zfs"
+- name: "Manage: Manage zfs."
   community.general.zfs:
     name: "{{ item.name }}"
     state: "{{ item.state }}"
@@ -17,7 +16,7 @@
   loop_control:
     label: "{{ item.name }}"
 
-- name: "Manage: Set mode and ownership of zfs mountpoints"
+- name: "Manage: Set mode and ownership of zfs mountpoints."
   notify: mount all zfs
   ansible.builtin.file:
     state: directory

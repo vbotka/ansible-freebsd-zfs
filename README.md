@@ -4,131 +4,72 @@
 [![Build Status](https://app.travis-ci.com/vbotka/ansible-freebsd-zfs.svg?branch=master)](https://app.travis-ci.com/vbotka/ansible-freebsd-zfs)
 [![GitHub tag](https://img.shields.io/github/v/tag/vbotka/ansible-freebsd-zfs)](https://github.com/vbotka/ansible-freebsd-zfs/tags)
 
-This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.zfs](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/zfs)
+This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.zfs](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/zfs).
 
-[Ansible role.](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_zfs/) FreeBSD. Configure ZFS.
+[Ansible role](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_zfs/) for FreeBSD to configure ZFS.
 
 ## Requirements
 
 ### Collections
 
-* community.general
+- `community.general`
 
 ### Roles
 
-* vbotka.freebsd_postinstall
-
+- `vbotka.freebsd_postinstall`
 
 ## Variables
 
-See defaults and examples in vars.
-
+See `defaults` and examples in `vars`.
 
 ## Workflow
 
-1) Change the shell on the remote host to /bin/sh if necessary
+1. Change the shell on the remote host to `/bin/sh`, if necessary:
 
-```bash
-shell> ansible host -e ansible_shell_type=csh -e ansible_shell_executable=/bin/csh -a 'sudo pw usermod user -s /bin/sh'
-```
+   ```bash
+   ansible host -e ansible_shell_type=csh -e ansible_shell_executable=/bin/csh -a 'sudo pw usermod user -s /bin/sh'
+   ```
 
-2) Install the roles and collections
+2. Install the roles:
 
-```bash
-shell> ansible-galaxy role install vbotka.freebsd_zfs
-shell> ansible-galaxy role install vbotka.freebsd_postinstall
-```
+   ```bash
+   ansible-galaxy role install vbotka.freebsd_zfs
+   ansible-galaxy role install vbotka.freebsd_postinstall
+   ```
 
-If necessary install the collection
+   If necessary, install the collection:
 
-```bash
-shell> ansible-galaxy collection install community.general
-```
+   ```bash
+   ansible-galaxy collection install community.general
+   ```
 
-3) Fit variables to your needs.
+3. Adjust the variables to fit your needs.
 
-4) Create the playbook
+4. Create the playbook `freebsd-zfs.yml`:
 
-```yaml
-shell> cat freebsd-zfs.yml
-- hosts: host
-  roles:
-    - vbotka.freebsd_zfs
-```
+   ```yaml
+   - hosts: host
+     roles:
+       - vbotka.freebsd_zfs
+   ```
 
-5) Configure the system
+5. Configure the system:
 
-```bash
-shell> ansible-playbook freebsd-zfs.yml
-```
-
-## Known issues
-
-### community.general.zpool
-
-The module community.general.zpool can't create correct diff. For example,
-
-```yaml
-(Pdb) p vdev_layout_diff
-{'before': {'vdevs': [{'type': 'stripe', 'disks': ['/dev/ada2']}, {'type': 'stripe', 'disks': ['/dev/ada3']}]},
- 'after': {'vdevs': [{'type': 'stripe', 'disks': ['/dev/ada2', '/dev/ada3']}]}}
-```
-
-This makes the module not idempotent. It crashes when running repeatedly. For example,
-
-```yaml
-failed: [srv.example.org] (item=iocage) =>
-    ansible_loop_var: item
-    changed: false
-    cmd: /sbin/zpool add iocage /dev/ada2 /dev/ada3
-    item:
-        key: iocage
-        value:
-            vdevs:
-            -   disks:
-                - /dev/ada2
-                - /dev/ada3
-    msg: |-
-        invalid vdev specification
-        use '-f' to override the following errors:
-        /dev/ada2 is part of active pool 'iocage'
-        /dev/ada3 is part of active pool 'iocage'
-    rc: 1
-    ...
-```
-
-Setting `force: true` doesn't help. At the moment, the only workaround is to skip the module if the
-pool already exists. You'll see a warning. For example,
-
-```
-TASK [vbotka.freebsd_zfs : Pools: WARNING | community.general.zpool skipped.] ****
-ok: [srv.example.org] =>
-    msg: |-
-        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-        # WARNING:
-        #
-        # The module community.general.zpool is not idempotent. It crashes
-        # when running repeatedly. Because of the poor quality, the module
-        # community.general.zpool will be skipped for pools:
-        # ['iocage']
-        #
-        # Configure the skipped pools manually, if necessary.
-        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-```
+   ```bash
+   ansible-playbook freebsd-zfs.yml
+   ```
 
 ## References
 
-- [FreeBSD handbook: The Z File System (ZFS)](https://docs.freebsd.org/en/books/handbook/zfs/)
-- [FreeBSD wiki: ZFS](https://wiki.freebsd.org/ZFS)
-- [FreeBSD wiki: ZFS Quick Start Guide](https://wiki.freebsd.org/ZFSQuickStartGuide)
-- [FreeBSD wiki: ZFS Tuning Guide](https://wiki.freebsd.org/ZFSTuningGuide)
-- [FreeBSD wiki: Category ZFS](https://wiki.freebsd.org/CategoryZfs)
-
+- [FreeBSD Handbook: The Z File System (ZFS)](https://docs.freebsd.org/en/books/handbook/zfs/)
+- [FreeBSD Wiki: ZFS](https://wiki.freebsd.org/ZFS)
+- [FreeBSD Wiki: ZFS Quick Start Guide](https://wiki.freebsd.org/ZFSQuickStartGuide)
+- [FreeBSD Wiki: ZFS Tuning Guide](https://wiki.freebsd.org/ZFSTuningGuide)
+- [FreeBSD Wiki: Category ZFS](https://wiki.freebsd.org/CategoryZfs)
 
 ## License
 
 [![license](https://img.shields.io/badge/license-BSD-red.svg)](https://www.freebsd.org/doc/en/articles/bsdl-gpl/article.html)
-
 
 ## Author Information
 

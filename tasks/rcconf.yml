@@ -1,5 +1,4 @@
 ---
-
 - name: "Rcconf: Configure ZFS in /etc/rc.conf"
   notify: restart zfs
   community.general.sysrc:
@@ -7,7 +6,7 @@
     value: "{{ item.val }}"
   loop: "{{ fzfs_rcconf }}"
 
-- name: "Rcconf: Enable and Start zfs"
+- name: "Rcconf: Enable and Start zfs."
   when: fzfs_enable | bool
   notify:
     - start zfs
@@ -16,7 +15,7 @@
     name: zfs_enable
     value: "YES"
 
-- name: "Rcconf: Disable and Stop zfs"
+- name: "Rcconf: Disable and Stop zfs."
   when: not fzfs_enable | bool
   notify:
     - stop zfs
@@ -25,7 +24,7 @@
     name: zfs_enable
     value: "NO"
 
-- name: "Rcconf: Meta flush handlers"
+- name: "Rcconf: Meta flush handlers."
   ansible.builtin.meta: flush_handlers
 
 - name: "Rcconf: Meta end host if ZFS is not enabled"

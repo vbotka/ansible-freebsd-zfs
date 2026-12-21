@@ -1,6 +1,5 @@
 ---
-
-- name: Get zpools facts
+- name: Zpools facts.
   tags:
     - fzfs_facts_pools
     - fzfs_facts_ds
@@ -26,7 +25,7 @@
       name: {{ i.name }} size: {{ i.size }} free: {{ i.free }}
       {% endfor %}
 
-- name: Datasets
+- name: ZFS dataset facts.
   when: fzfs_facts_ds | bool
   tags: fzfs_facts_ds
   block:
@@ -43,7 +42,7 @@
       ansible.builtin.debug:
         var: ansible_zfs_ds
 
-    - name: "Facts: Get dictionary of datasets"
+    - name: "Facts: Get dictionary of datasets."
       vars:
         pools: "{{ ansible_zfs_ds.results | map(attribute='name') }}"
         name_mount: "{{ ansible_zfs_ds.results |
