@@ -5,6 +5,13 @@ vbotka.freebsd_zfs 2.10 Release Notes
 .. contents:: Topics
 
 
+2.10.1
+======
+
+Release Summary
+---------------
+
+
 2.10.0
 ======
 
