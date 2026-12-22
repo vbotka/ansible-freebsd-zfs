@@ -10,6 +10,14 @@ vbotka.freebsd_zfs 2.10 Release Notes
 
 Release Summary
 ---------------
+Update handlers.
+
+Major Changes
+-------------
+
+Minor Changes
+-------------
+* Do not restart the service if already started.
 
 
 2.10.0
